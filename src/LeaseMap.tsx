@@ -95,6 +95,27 @@ function LeaveWatcher({ focus, onLeave }: { focus: Lease | null; onLeave: () => 
   return null;
 }
 
+/**
+ * If the map starts before its container has its final size (slow CSS, hidden tab),
+ * Leaflet fits the bounds to a 0px box and shows the whole world. Re-fit to the state
+ * whenever the container resizes while the map is still at an overview zoom.
+ */
+function FitOnResize() {
+  const map = useMap();
+  useEffect(() => {
+    const el = map.getContainer();
+    const refit = () => {
+      map.invalidateSize();
+      if (el.clientWidth > 0 && el.clientHeight > 0 && map.getZoom() < 7) map.fitBounds(CT_BOUNDS, { animate: false });
+    };
+    const ro = new ResizeObserver(refit);
+    ro.observe(el);
+    refit();
+    return () => ro.disconnect();
+  }, [map]);
+  return null;
+}
+
 function BackgroundClick({ onClick }: { onClick: () => void }) {
   const map = useMap();
   useEffect(() => {
@@ -148,6 +169,7 @@ export default function LeaseMap({ leases, hoveredId, selectedId, onHover, onLea
       <ZoomController focus={focus} keepZoom={selectedId !== null} />
       <LeaveWatcher focus={focus} onLeave={onLeave} />
       <BackgroundClick onClick={onBackgroundClick} />
+      <FitOnResize />
     </MapContainer>
   );
 }
