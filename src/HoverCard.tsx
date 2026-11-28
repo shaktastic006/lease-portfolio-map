@@ -1,9 +1,11 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Lease } from "./leases";
 import { STATUS, statusOf, money, num, longDate, timeLeftLabel } from "./status";
+import { reviewCount, type Checks } from "./store";
 
 interface Props {
   lease: Lease;
+  checks?: Checks;
   x: number;
   y: number;
   onEnter: () => void;
@@ -13,7 +15,8 @@ interface Props {
 
 const GAP = 14;
 
-export default function HoverCard({ lease, x, y, onEnter, onLeave, onOpen }: Props) {
+export default function HoverCard({ lease, checks, x, y, onEnter, onLeave, onOpen }: Props) {
+  const toReview = reviewCount(checks);
   const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ left: x + GAP, top: y + GAP });
   const s = STATUS[statusOf(lease)];
@@ -66,6 +69,11 @@ export default function HoverCard({ lease, x, y, onEnter, onLeave, onOpen }: Pro
           <dd>{lease.expiration ? longDate(lease.expiration) : "Not agreed"}</dd>
         </div>
       </dl>
+      {checks && (
+        <div className={`hc-trust ${toReview ? "warn" : "ok"}`}>
+          {toReview ? `⚠ ${toReview} term${toReview > 1 ? "s" : ""} to review` : "✓ Every term verified in the PDF"}
+        </div>
+      )}
       <div className="hc-foot">
         <span>{timeLeftLabel(lease)}</span>
         <span className="hc-cta">Full lease →</span>

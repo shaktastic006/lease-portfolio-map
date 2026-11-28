@@ -35,7 +35,7 @@ function useConnecticut() {
 }
 
 /** Zooms around the hovered dot (so it stays under the cursor) and back out to the state. */
-function ZoomController({ focus, keepZoom }: { focus: Lease | null; keepZoom: boolean }) {
+function ZoomController({ focus, keepZoom, overview }: { focus: Lease | null; keepZoom: boolean; overview: L.LatLngBounds }) {
   const map = useMap();
   const zoomedIn = useRef(false);
   useEffect(() => {
@@ -45,9 +45,9 @@ function ZoomController({ focus, keepZoom }: { focus: Lease | null; keepZoom: bo
     } else if (!keepZoom && zoomedIn.current) {
       // Only zoom back out after a hover zoom (flyToBounds from the same view yields NaN in Leaflet).
       zoomedIn.current = false;
-      map.flyToBounds(CT_BOUNDS, { duration: 0.6 });
+      map.flyToBounds(overview, { duration: 0.6 });
     }
-  }, [focus, keepZoom, map]);
+  }, [focus, keepZoom, map, overview]);
   return null;
 }
 
@@ -100,19 +100,19 @@ function LeaveWatcher({ focus, onLeave }: { focus: Lease | null; onLeave: () => 
  * Leaflet fits the bounds to a 0px box and shows the whole world. Re-fit to the state
  * whenever the container resizes while the map is still at an overview zoom.
  */
-function FitOnResize() {
+function FitOnResize({ overview }: { overview: L.LatLngBounds }) {
   const map = useMap();
   useEffect(() => {
     const el = map.getContainer();
     const refit = () => {
       map.invalidateSize();
-      if (el.clientWidth > 0 && el.clientHeight > 0 && map.getZoom() < 7) map.fitBounds(CT_BOUNDS, { animate: false });
+      if (el.clientWidth > 0 && el.clientHeight > 0 && map.getZoom() < 7) map.fitBounds(overview, { animate: false });
     };
     const ro = new ResizeObserver(refit);
     ro.observe(el);
     refit();
     return () => ro.disconnect();
-  }, [map]);
+  }, [map, overview]);
   return null;
 }
 
@@ -130,9 +130,14 @@ function BackgroundClick({ onClick }: { onClick: () => void }) {
 export default function LeaseMap({ leases, hoveredId, selectedId, onHover, onLeave, onSelect, onBackgroundClick }: Props) {
   const { ct, mask } = useConnecticut();
   const focus = leases.find((l) => l.id === hoveredId) ?? null;
+  // Connecticut, stretched to include any uploaded lease outside it.
+  const overview = useMemo(
+    () => leases.reduce((b, l) => b.extend([l.lat, l.lng]), L.latLngBounds(CT_BOUNDS.getSouthWest(), CT_BOUNDS.getNorthEast())),
+    [leases],
+  );
 
   return (
-    <MapContainer bounds={CT_BOUNDS} className="map" zoomSnap={0.25} scrollWheelZoom>
+    <MapContainer bounds={overview} className="map" zoomSnap={0.25} scrollWheelZoom>
       <TileLayer
         attribution="Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
         url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
@@ -166,10 +171,10 @@ export default function LeaseMap({ leases, hoveredId, selectedId, onHover, onLea
           />
         );
       })}
-      <ZoomController focus={focus} keepZoom={selectedId !== null} />
+      <ZoomController focus={focus} keepZoom={selectedId !== null} overview={overview} />
       <LeaveWatcher focus={focus} onLeave={onLeave} />
       <BackgroundClick onClick={onBackgroundClick} />
-      <FitOnResize />
+      <FitOnResize overview={overview} />
     </MapContainer>
   );
 }

@@ -1,8 +1,18 @@
 import { useEffect, useState } from "react";
-import type { Lease } from "./leases";
+import { FIELD_LABELS, SOURCE_FIELDS, type Lease, type SourceField } from "./leases";
 import { STATUS, statusOf, money, num, longDate, timeLeftLabel, parseDate, today } from "./status";
+import type { Check, Checks } from "./store";
 
-export default function DetailPanel({ lease, onClose }: { lease: Lease | null; onClose: () => void }) {
+interface Props {
+  lease: Lease | null;
+  checks?: Checks;
+  activeField?: SourceField;
+  onViewSource: (field: SourceField) => void;
+  onRemove: (lease: Lease) => void;
+  onClose: () => void;
+}
+
+export default function DetailPanel({ lease, ...rest }: Props) {
   // Keep showing the last lease while the panel slides out.
   const [shown, setShown] = useState<Lease | null>(lease);
   useEffect(() => {
@@ -12,15 +22,42 @@ export default function DetailPanel({ lease, onClose }: { lease: Lease | null; o
   const open = lease !== null;
   return (
     <aside className={`panel ${open ? "open" : ""}`} aria-hidden={!open}>
-      {shown && <PanelBody lease={shown} onClose={onClose} />}
+      {shown && <PanelBody lease={shown} {...rest} />}
     </aside>
   );
 }
 
-function PanelBody({ lease, onClose }: { lease: Lease; onClose: () => void }) {
+type Row = [SourceField | null, string, string];
+
+function PanelBody({ lease, checks, activeField, onViewSource, onRemove, onClose }: Omit<Props, "lease"> & { lease: Lease }) {
   const s = STATUS[statusOf(lease)];
-  const derivedPsf = lease.annualRent / lease.sqft;
   const monthly = lease.annualRent / 12;
+  const derivedPsf = lease.sqft ? lease.annualRent / lease.sqft : null;
+  const verified = checks ? SOURCE_FIELDS.filter((f) => checks[f] === "verified").length : null;
+
+  const row = (field: SourceField | null, label: string, value: string): Row => [field, label, value];
+  const Rows = ({ rows }: { rows: Row[] }) => (
+    <dl className="rows">
+      {rows.map(([field, label, value]) =>
+        field ? (
+          <SourceRow
+            key={label}
+            label={label}
+            value={value}
+            check={checks?.[field]}
+            hasSource={!!lease.sources?.[field]}
+            active={activeField === field}
+            onClick={() => onViewSource(field)}
+          />
+        ) : (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ),
+      )}
+    </dl>
+  );
 
   return (
     <>
@@ -32,9 +69,10 @@ function PanelBody({ lease, onClose }: { lease: Lease; onClose: () => void }) {
           </span>
           <h2>{lease.tenant}</h2>
           <p className="panel-addr">
-            {lease.street}, {lease.suite}
+            {lease.street}
+            {lease.suite ? `, ${lease.suite}` : ""}
             <br />
-            {lease.city}, CT {lease.zip}
+            {[lease.city, lease.zip].filter(Boolean).join(", ")}
           </p>
         </div>
         <button className="close" onClick={onClose} aria-label="Close panel">
@@ -42,9 +80,23 @@ function PanelBody({ lease, onClose }: { lease: Lease; onClose: () => void }) {
         </button>
       </div>
 
+      <div className="trust">
+        {verified === null ? (
+          <span>Checking sources…</span>
+        ) : (
+          <>
+            <span className={verified === SOURCE_FIELDS.length ? "trust-ok" : "trust-warn"}>
+              {verified === SOURCE_FIELDS.length ? "✓" : "⚠"} {verified} of {SOURCE_FIELDS.length} terms verified in the
+              document
+            </span>
+            <span className="trust-hint">Click any term to see where it comes from.</span>
+          </>
+        )}
+      </div>
+
       {lease.issues.length > 0 && (
         <div className="issues">
-          <strong>⚠ Gaps in this document</strong>
+          <strong>⚠ Needs attention</strong>
           <ul>
             {lease.issues.map((i) => (
               <li key={i}>{i}</li>
@@ -57,9 +109,9 @@ function PanelBody({ lease, onClose }: { lease: Lease; onClose: () => void }) {
         <TermBar lease={lease} />
         <Rows
           rows={[
-            ["Commencement", longDate(lease.commencement)],
-            ["Expiration", lease.expiration ? longDate(lease.expiration) : "Not agreed"],
-            ["Remaining", timeLeftLabel(lease)],
+            row("commencement", "Commencement", lease.commencement ? longDate(lease.commencement) : "Not stated"),
+            row("expiration", "Expiration", lease.expiration ? longDate(lease.expiration) : "Not agreed"),
+            row(null, "Remaining", timeLeftLabel(lease)),
           ]}
         />
       </Section>
@@ -67,20 +119,24 @@ function PanelBody({ lease, onClose }: { lease: Lease; onClose: () => void }) {
       <Section title="Financials">
         <Rows
           rows={[
-            ["Annual base rent", money(lease.annualRent, true)],
-            ["Monthly base rent", money(monthly, true)],
-            [
+            row("annualRent", "Annual base rent", money(lease.annualRent, true)),
+            row(null, "Monthly base rent", money(monthly, true)),
+            row(
+              "rentPerSqft",
               "Rent per sq ft",
               lease.rentPerSqft !== null
                 ? `${money(lease.rentPerSqft, true)} / sq ft`
-                : `${money(derivedPsf, true)} / sq ft (calculated, not stated)`,
-            ],
-            [
+                : derivedPsf
+                  ? `${money(derivedPsf, true)} / sq ft (calculated, not stated)`
+                  : "Not stated",
+            ),
+            row(
+              "deposit",
               "Security deposit",
               lease.deposit !== null
                 ? `${money(lease.deposit, true)} (${(lease.deposit / monthly).toFixed(1)} months of rent)`
                 : "Not specified",
-            ],
+            ),
           ]}
         />
       </Section>
@@ -88,43 +144,91 @@ function PanelBody({ lease, onClose }: { lease: Lease; onClose: () => void }) {
       <Section title="Premises">
         <Rows
           rows={[
-            ["Space type", lease.spaceType],
-            ["Rentable area", `${num(lease.sqft)} sq ft`],
-            ["Suite", lease.suite],
+            row("address", "Address", [lease.street, lease.suite, lease.city].filter(Boolean).join(", ")),
+            row("spaceType", "Space type", lease.spaceType),
+            row("sqft", "Rentable area", `${num(lease.sqft)} sq ft`),
           ]}
         />
       </Section>
 
       <Section title="Lease structure">
-        <p className="structure">{lease.structure ?? "Not agreed"}</p>
+        <Rows rows={[row("structure", "Structure", lease.structure ?? "Not agreed")]} />
         <p className="muted">{lease.structureNote}</p>
       </Section>
 
       <Section title="Parties">
-        <Rows
-          rows={[
-            ["Landlord", lease.landlord],
-            ["Tenant", lease.tenant],
-          ]}
-        />
+        <Rows rows={[row("landlord", "Landlord", lease.landlord), row("tenant", "Tenant", lease.tenant)]} />
       </Section>
 
       <Section title="Permitted use">
-        <p>{lease.permittedUse}</p>
+        <button
+          className={`use-text ${activeField === "permittedUse" ? "active" : ""}`}
+          onClick={() => onViewSource("permittedUse")}
+          title="Show where this comes from"
+        >
+          {lease.permittedUse} <CheckMark check={checks?.permittedUse} />
+        </button>
       </Section>
 
       <Section title="Source document">
-        <Rows rows={[["Type", lease.documentType]]} />
-        <a className="pdf-link" href={`${import.meta.env.BASE_URL}leases/${lease.file}`} target="_blank" rel="noreferrer">
-          Open original PDF ↗
-        </a>
+        <dl className="rows">
+          <div>
+            <dt>Type</dt>
+            <dd>{lease.documentType}</dd>
+          </div>
+          <div>
+            <dt>File</dt>
+            <dd>{lease.file}</dd>
+          </div>
+        </dl>
+        <div className="panel-links">
+          <button className="link-btn" onClick={() => onViewSource("tenant")}>
+            Open the PDF →
+          </button>
+          {lease.uploaded && (
+            <button className="link-btn danger" onClick={() => onRemove(lease)}>
+              Remove this lease
+            </button>
+          )}
+        </div>
       </Section>
     </>
   );
 }
 
+function SourceRow(props: { label: string; value: string; check?: Check; hasSource: boolean; active: boolean; onClick: () => void }) {
+  const { label, value, check, hasSource, active, onClick } = props;
+  return (
+    <div className={`src-row ${active ? "active" : ""}`}>
+      <dt>{label}</dt>
+      <dd>
+        <button onClick={onClick} title={hasSource ? "Show where this comes from" : "No source recorded"}>
+          <span>{value}</span>
+          <CheckMark check={check} />
+        </button>
+      </dd>
+    </div>
+  );
+}
+
+function CheckMark({ check }: { check?: Check }) {
+  if (!check) return <span className="ck pending" aria-label="Checking" />;
+  if (check === "verified")
+    return (
+      <span className="ck ok" title="Verified: this text is in the document" aria-label="Verified">
+        ✓
+      </span>
+    );
+  return (
+    <span className="ck warn" title={check === "review" ? "Needs review: quote not found in the document" : "No source text"} aria-label="Needs review">
+      !
+    </span>
+  );
+}
+
 function TermBar({ lease }: { lease: Lease }) {
-  if (!lease.expiration) return <div className="term-empty">No end date yet — term length still being negotiated.</div>;
+  if (!lease.expiration || !lease.commencement)
+    return <div className="term-empty">No complete term yet — start or end date is missing.</div>;
   const start = parseDate(lease.commencement).getTime();
   const end = parseDate(lease.expiration).getTime();
   const now = today().getTime();
@@ -151,18 +255,5 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <h3>{title}</h3>
       {children}
     </section>
-  );
-}
-
-function Rows({ rows }: { rows: [string, string][] }) {
-  return (
-    <dl className="rows">
-      {rows.map(([k, v]) => (
-        <div key={k}>
-          <dt>{k}</dt>
-          <dd>{v}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

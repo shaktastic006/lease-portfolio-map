@@ -1,0 +1,502 @@
+{
+  "harborview": {
+    "landlord": {
+      "quote": "Landlord Name: Harborview Realty",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Elm City Biotech Labs, Inc. (“Tenant”).",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 300 George Street, Suite 420, New Haven, CT 06511",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Office / Laboratory",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 8,450 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $380,250.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $45.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Triple Net (NNN)",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: March 1, 2023",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: February 28, 2028",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $95,062.50",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Research and development laboratory operations, related office use, and",
+      "page": 1
+    }
+  },
+  "whitney": {
+    "landlord": {
+      "quote": "Landlord Name: Whitney Corridor Holdings LLC",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Quinnipiac Coffee Roasters LLC",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 1156 Whitney Avenue, Suite 1, Hamden, CT 06517",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Retail",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 2,200 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $72,600.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $33.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Modified Gross",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: June 15, 2022",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: June 14, 2027",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $12,100.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Retail sale of coffee, tea, baked goods, and related merchandise; limited",
+      "page": 1
+    }
+  },
+  "longwharf": {
+    "landlord": {
+      "quote": "Landlord Name: Long Wharf",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Shoreline Logistics & Fulfillment Co. (“Tenant”).",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 100 Long Wharf Drive, Building B, Suite 12, New Haven, CT 06511",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Industrial / Warehouse",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 24,000 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $288,000.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $12.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Triple Net (NNN)",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: October 1, 2021",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: September 30, 2031",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $72,000.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Warehousing, light assembly, order fulfillment, and distribution of",
+      "page": 1
+    }
+  },
+  "orange": {
+    "landlord": {
+      "quote": "Landlord Name: Orange Street Office Partners LP; Tenant Name: Mill River Accounting Group PC.",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Mill River Accounting Group PC.",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 59 Elm Street, Suite 300, New Haven, CT 06510",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Office",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 4,100 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $143,500.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $35.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Gross",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: January 1, 2024",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: December 31, 2029",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $23,916.67",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: General professional office use for certified public accounting and related",
+      "page": 1
+    }
+  },
+  "westville": {
+    "landlord": {
+      "quote": "Landlord Name: Westville Square",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Yale-New Haven Area Dental Care PLLC (“Tenant”).",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 960 Whalley Avenue, Suite 2B, New Haven, CT 06515",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Medical / Retail",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 1,850 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $74,000.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $40.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Modified Gross",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: August 1, 2023",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: July 31, 2028",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $18,500.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Outpatient dental practice and related administrative offices, including",
+      "page": 1
+    }
+  },
+  "sciencepark": {
+    "landlord": {
+      "quote": "Landlord Name: Science Park Redevelopment LLC",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Northside Software Systems, Inc.",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 25 Science Park, Suite 410, New Haven, CT 06511",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Office",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 6,750 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $270,000.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $40.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Triple Net (NNN)",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: May 1, 2022",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: April 30, 2027",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $67,500.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Software development, customer support, and general administrative office",
+      "page": 1
+    }
+  },
+  "chapelwest": {
+    "landlord": {
+      "quote": "Landlord Name: Chapel West Retail",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: East Rock Outdoor Apparel LLC (“Tenant”).",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 910 Chapel Street, Suite A, New Haven, CT 06510",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Retail",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 1,420 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $63,900.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $45.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Gross",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: November 1, 2023",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: October 31, 2026",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $10,650.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Retail sale of apparel, footwear, and outdoor recreational goods; occasional",
+      "page": 1
+    }
+  },
+  "milford": {
+    "landlord": {
+      "quote": "Landlord Name: Connecticut Shoreline Flex LLC",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Amity Precision Components LLC",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 350 Woodmont Road, Suite 7, Milford, CT 06460",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Flex / Light Industrial",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 11,200 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $168,000.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $15.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Triple Net (NNN)",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: February 15, 2024",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: February 14, 2029",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $42,000.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Light manufacturing, quality inspection, and related office and",
+      "page": 1
+    }
+  },
+  "statestreet": {
+    "landlord": {
+      "quote": "Landlord Name: State Street",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: New Haven Kitchen Supply Co. (“Tenant”).",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 195 State Street, Suite 2, New Haven, CT 06510",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Retail / Showroom",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 3,600 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $108,000.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "[Unit rent rate not stated in this draft — to be confirmed by Landlord.]",
+      "page": 1
+    },
+    "structure": {
+      "quote": "Lease Structure: Modified Gross",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: April 1, 2021",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "Expiration Date: March 31, 2026",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "[Deposit amount not specified in this amendment package.]",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Retail showroom and wholesale sales of kitchen equipment and related",
+      "page": 1
+    }
+  },
+  "branford": {
+    "landlord": {
+      "quote": "Landlord Name: Branford Harbor",
+      "page": 1
+    },
+    "tenant": {
+      "quote": "Tenant Name: Soundview Maritime Advisors LLC (“Tenant”).",
+      "page": 1
+    },
+    "address": {
+      "quote": "Full Street Address: 48 Montowese Street, Suite 210, Branford, CT 06405",
+      "page": 1
+    },
+    "spaceType": {
+      "quote": "Space Type: Office",
+      "page": 1
+    },
+    "sqft": {
+      "quote": "Rentable Square Footage: 2,950 sqft",
+      "page": 1
+    },
+    "annualRent": {
+      "quote": "Annual Base Rent: $88,500.00",
+      "page": 1
+    },
+    "rentPerSqft": {
+      "quote": "Rent per SqFt: $30.00 /sqft",
+      "page": 1
+    },
+    "structure": {
+      "quote": "[Expense structure blank / under negotiation — Gross vs. NNN TBD.]",
+      "page": 1
+    },
+    "commencement": {
+      "quote": "Commencement Date: September 1, 2024",
+      "page": 1
+    },
+    "expiration": {
+      "quote": "[Term end date intentionally omitted / term length not yet agreed.]",
+      "page": 1
+    },
+    "deposit": {
+      "quote": "Security Deposit: $14,750.00",
+      "page": 1
+    },
+    "permittedUse": {
+      "quote": "Permitted Use / Business Description: Professional office use for maritime consulting and brokerage services.",
+      "page": 1
+    }
+  }
+}
