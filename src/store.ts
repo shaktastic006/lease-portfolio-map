@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { get, set, del } from "idb-keyval";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import { SOURCE_FIELDS, samplePdfUrl, type Lease, type SourceField } from "./leases";
+import { samplePdfUrl, type Lease } from "./leases";
+import { sourceEntries } from "./terms";
 import { findQuote, loadPdf } from "./pdf";
 
 const UPLOADS_KEY = "uploaded-leases";
@@ -33,9 +34,14 @@ export function leasePdf(lease: Lease): Promise<PDFDocumentProxy> {
   });
 }
 
-/** verified = the quote is in the PDF; review = a quote was given but can't be found; none = no source. */
-export type Check = "verified" | "review" | "none";
-export type Checks = Partial<Record<SourceField, Check>>;
+/**
+ * verified = the quote is in the PDF and contains the extracted value;
+ * mismatch = the quote is in the PDF but doesn't contain the value shown;
+ * review = a quote was given but can't be found; none = no source.
+ */
+export type Check = "verified" | "mismatch" | "review" | "none";
+/** Keyed by term: a field name ("expiration") or "option:0", "step:2", "abate:0". */
+export type Checks = Record<string, Check>;
 
 /** Check every field's quote against its PDF. Results are keyed by lease id. */
 export function useSourceChecks(leases: Lease[]): Record<string, Checks> {
@@ -52,10 +58,11 @@ export function useSourceChecks(leases: Lease[]): Record<string, Checks> {
         } catch {
           /* PDF missing: every quoted field becomes "review" */
         }
-        for (const f of SOURCE_FIELDS) {
-          const src = lease.sources?.[f];
-          if (!src?.quote) result[f] = "none";
-          else result[f] = doc && (await findQuote(doc, src.quote, src.page)) ? "verified" : "review";
+        for (const e of sourceEntries(lease)) {
+          const src = e.source;
+          if (!src?.quote) result[e.key] = "none";
+          else if (!(doc && (await findQuote(doc, src.quote, src.page)))) result[e.key] = "review";
+          else result[e.key] = e.valueInQuote(src.quote) === false ? "mismatch" : "verified";
         }
         if (!cancelled) setChecks((c) => ({ ...c, [lease.id]: result }));
       })();

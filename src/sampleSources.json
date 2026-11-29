@@ -1,7 +1,7 @@
 {
   "harborview": {
     "landlord": {
-      "quote": "Landlord Name: Harborview Realty",
+      "quote": "Landlord Name: Harborview Realty Partners LLC (“Landlord”)",
       "page": 1
     },
     "tenant": {
@@ -45,7 +45,7 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Research and development laboratory operations, related office use, and",
+      "quote": "Permitted Use / Business Description: Research and development laboratory operations, related office use, and ancillary storage of non-hazardous materials, subject to all applicable laws and building rules.",
       "page": 1
     }
   },
@@ -95,13 +95,13 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Retail sale of coffee, tea, baked goods, and related merchandise; limited",
+      "quote": "Permitted Use / Business Description: Retail sale of coffee, tea, baked goods, and related merchandise; limited on-premises consumption seating not to exceed twenty (20) seats.",
       "page": 1
     }
   },
   "longwharf": {
     "landlord": {
-      "quote": "Landlord Name: Long Wharf",
+      "quote": "Landlord Name: Long Wharf Industrial Trust (“Landlord”)",
       "page": 1
     },
     "tenant": {
@@ -145,13 +145,13 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Warehousing, light assembly, order fulfillment, and distribution of",
+      "quote": "Permitted Use / Business Description: Warehousing, light assembly, order fulfillment, and distribution of consumer goods; truck loading and staging as shown on Exhibit A.",
       "page": 1
     }
   },
   "orange": {
     "landlord": {
-      "quote": "Landlord Name: Orange Street Office Partners LP; Tenant Name: Mill River Accounting Group PC.",
+      "quote": "Landlord Name: Orange Street Office Partners LP;",
       "page": 1
     },
     "tenant": {
@@ -195,13 +195,13 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: General professional office use for certified public accounting and related",
+      "quote": "Permitted Use / Business Description: General professional office use for certified public accounting and related advisory services. No retail walk-in traffic.",
       "page": 1
     }
   },
   "westville": {
     "landlord": {
-      "quote": "Landlord Name: Westville Square",
+      "quote": "Landlord Name: Westville Square Properties LLC (“Landlord”)",
       "page": 1
     },
     "tenant": {
@@ -245,7 +245,7 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Outpatient dental practice and related administrative offices, including",
+      "quote": "Permitted Use / Business Description: Outpatient dental practice and related administrative offices, including patient waiting areas and sterilization rooms.",
       "page": 1
     }
   },
@@ -295,13 +295,13 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Software development, customer support, and general administrative office",
+      "quote": "Permitted Use / Business Description: Software development, customer support, and general administrative office use. No manufacturing or wet laboratory activity.",
       "page": 1
     }
   },
   "chapelwest": {
     "landlord": {
-      "quote": "Landlord Name: Chapel West Retail",
+      "quote": "Landlord Name: Chapel West Retail Collective LLC (“Landlord”)",
       "page": 1
     },
     "tenant": {
@@ -345,7 +345,7 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Retail sale of apparel, footwear, and outdoor recreational goods; occasional",
+      "quote": "Permitted Use / Business Description: Retail sale of apparel, footwear, and outdoor recreational goods; occasional in-store promotional events with Landlord prior written consent.",
       "page": 1
     }
   },
@@ -395,13 +395,13 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Light manufacturing, quality inspection, and related office and",
+      "quote": "Permitted Use / Business Description: Light manufacturing, quality inspection, and related office and warehouse use for precision metal and polymer components.",
       "page": 1
     }
   },
   "statestreet": {
     "landlord": {
-      "quote": "Landlord Name: State Street",
+      "quote": "Landlord Name: State Street Commercial LLC (“Landlord”)",
       "page": 1
     },
     "tenant": {
@@ -445,13 +445,13 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Retail showroom and wholesale sales of kitchen equipment and related",
+      "quote": "Permitted Use / Business Description: Retail showroom and wholesale sales of kitchen equipment and related housewares to trade customers and the general public.",
       "page": 1
     }
   },
   "branford": {
     "landlord": {
-      "quote": "Landlord Name: Branford Harbor",
+      "quote": "Landlord Name: Branford Harbor Partners LLC (“Landlord”)",
       "page": 1
     },
     "tenant": {
@@ -495,7 +495,7 @@
       "page": 1
     },
     "permittedUse": {
-      "quote": "Permitted Use / Business Description: Professional office use for maritime consulting and brokerage services.",
+      "quote": "Permitted Use / Business Description: Professional office use for maritime consulting and brokerage services. Client meetings by appointment only.",
       "page": 1
     }
   }

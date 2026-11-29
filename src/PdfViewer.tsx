@@ -1,21 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import type { PageViewport } from "pdfjs-dist";
-import { FIELD_LABELS, type Lease, type SourceField } from "./leases";
+import type { Lease } from "./leases";
+import type { SourceEntry } from "./terms";
+import type { Review, ReviewStatus } from "./reviews";
 import { boxToCss, findQuote, type QuoteMatch } from "./pdf";
 import { leasePdf, type Check } from "./store";
 
 interface Props {
   lease: Lease;
-  field: SourceField;
+  entry: SourceEntry;
   check?: Check;
+  review?: Review;
+  onReview: (status: ReviewStatus | null) => void;
   onClose: () => void;
 }
 
 const WIDTH = 620;
 
 /** Opens the lease PDF on the page a field came from, with the source text highlighted. */
-export default function PdfViewer({ lease, field, check, onClose }: Props) {
-  const source = lease.sources?.[field];
+export default function PdfViewer({ lease, entry, check, review, onReview, onClose }: Props) {
+  const source = entry.source;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
@@ -48,7 +52,7 @@ export default function PdfViewer({ lease, field, check, onClose }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [lease, field, source]);
+  }, [lease, entry.key, source]);
 
   // Render the current page.
   useEffect(() => {
@@ -99,10 +103,12 @@ export default function PdfViewer({ lease, field, check, onClose }: Props) {
   }, [viewport, match]);
 
   return (
-    <div className="viewer" role="dialog" aria-label={`Source for ${FIELD_LABELS[field]}`}>
+    <div className="viewer" role="dialog" aria-label={`Source for ${entry.label}`}>
       <div className="viewer-head">
         <div className="viewer-title">
-          <span className="viewer-field">{FIELD_LABELS[field]}</span>
+          <span className="viewer-field">
+            {entry.label}: <span className="viewer-value">{entry.value}</span>
+          </span>
           <span className="viewer-file">{lease.file}</span>
         </div>
         <button className="close" onClick={onClose} aria-label="Close source">
@@ -111,13 +117,41 @@ export default function PdfViewer({ lease, field, check, onClose }: Props) {
       </div>
       <div className={`viewer-quote ${check === "verified" ? "ok" : "warn"}`}>
         {check === "verified" ? (
-          <strong>✓ Found in the document{pages > 1 ? `, page ${match?.page ?? page}` : ""}</strong>
+          <strong>✓ Found in the document{pages > 1 ? `, page ${match?.page ?? page}` : ""}, and it contains the value shown</strong>
+        ) : check === "mismatch" ? (
+          <strong>≠ This quote is in the document, but it doesn't contain the value shown ({entry.value}). Check it by hand.</strong>
         ) : source ? (
           <strong>⚠ Couldn't find this exact text in the document. Check it by hand.</strong>
         ) : (
           <strong>No source text was recorded for this field.</strong>
         )}
         {source && <q>{source.quote}</q>}
+        <div className="review-bar">
+          {review ? (
+            <span className={review.status === "approved" ? "rv-ok" : "rv-flag"}>
+              {review.status === "approved" ? "👤 Reviewed by you" : "⚑ Flagged by you"} on {new Date(review.at).toLocaleString()}
+            </span>
+          ) : (
+            <span className="rv-none">Not reviewed yet. Compare the value with the highlighted text.</span>
+          )}
+          <span className="rv-actions">
+            {review?.status !== "approved" && (
+              <button className="rv-btn ok" onClick={() => onReview("approved")}>
+                ✓ Mark reviewed
+              </button>
+            )}
+            {review?.status !== "flagged" && (
+              <button className="rv-btn flag" onClick={() => onReview("flagged")}>
+                ⚑ Flag as wrong
+              </button>
+            )}
+            {review && (
+              <button className="rv-btn" onClick={() => onReview(null)}>
+                Undo
+              </button>
+            )}
+          </span>
+        </div>
       </div>
       <div className="viewer-page" ref={wrapRef}>
         {state === "error" && <p className="viewer-error">Couldn't open the PDF: {error}</p>}

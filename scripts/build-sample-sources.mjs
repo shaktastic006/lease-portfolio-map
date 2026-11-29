@@ -68,9 +68,32 @@ for (const [id, file] of Object.entries(FILES)) {
   out[id] = {};
   for (const [field, labels] of Object.entries(LABELS)) {
     for (const label of labels) {
-      const line = lines.find((l) => l.text.includes(label));
-      if (line) {
-        out[id][field] = { quote: line.text.slice(line.text.indexOf(label)), page: line.page };
+      const at = lines.findIndex((l) => l.text.includes(label));
+      if (at >= 0) {
+        const line = lines[at];
+        let quote = line.text.slice(line.text.indexOf(label));
+        // A value can wrap onto the next line ("Landlord Name: Harborview Realty" / "Partners LLC ...").
+        // Keep reading while the text hasn't ended and the next line isn't a heading or another label.
+        const otherLabels = Object.values(LABELS).flat().filter((l) => l !== label && !l.startsWith("["));
+        // Only party names and permitted use wrap in these documents; a name is finished once it ends in an
+        // entity suffix (LLC, Inc., LP...), a use clause once it ends in a period.
+        const unfinished = (q) =>
+          field === "permittedUse" ? !/\.$/.test(q) : (field === "landlord" || field === "tenant") && !/(LLC|LLP|Inc\.?|LP|PC|PLLC|Co\.|Trust|Ltd\.?)[;.]?$/.test(q);
+        for (let k = at + 1; k < lines.length && unfinished(quote) && !label.startsWith("["); k++) {
+          const next = lines[k];
+          if (next.page !== line.page || /^\d+\.\s/.test(next.text) || otherLabels.some((l) => next.text.startsWith(l))) break;
+          quote += " " + next.text;
+        }
+        // A use clause can end in a short extra sentence on its own line ("Client meetings by appointment only.").
+        if (field === "permittedUse") {
+          const used = lines.slice(at + 1).findIndex((l) => !quote.includes(l.text));
+          const next = used >= 0 ? lines[at + 1 + used] : undefined;
+          if (next && next.page === line.page && next.text.length <= 60 && /\.$/.test(next.text) && !/:/.test(next.text)) quote += " " + next.text;
+        }
+        // Stop at the next field's label on the same line (e.g. "... (“Landlord”) and Tenant Name: ...").
+        const cut = Math.min(...otherLabels.map((l) => quote.indexOf(l, label.length)).filter((i) => i > 0), quote.length);
+        quote = quote.slice(0, cut).replace(/\s+and\s*$/, "").trim();
+        out[id][field] = { quote, page: line.page };
         break;
       }
     }

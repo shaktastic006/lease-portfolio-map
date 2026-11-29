@@ -38,6 +38,22 @@ const LeaseExtraction = z.object({
   expiration: field(z.string()),
   deposit: field(z.number()),
   permittedUse: field(z.string()),
+  options: z.array(
+    z.object({
+      kind: z.enum(["renewal", "termination", "expansion", "other"]),
+      summary: z.string(),
+      noticeMonths: z.number().nullable(),
+      noticeEarliestMonths: z.number().nullable(),
+      referenceDate: z.string().nullable(),
+      noticeDeadline: z.string().nullable(),
+      quote: z.string(),
+      page: z.number().int(),
+    }),
+  ),
+  rentSteps: z.array(
+    z.object({ start: z.string(), end: z.string(), annualRent: z.number(), psf: z.number().nullable(), quote: z.string(), page: z.number().int() }),
+  ),
+  abatements: z.array(z.object({ start: z.string(), end: z.string(), summary: z.string(), quote: z.string(), page: z.number().int() })),
   issues: z.array(z.string()),
 });
 
@@ -53,6 +69,9 @@ Other fields:
 - street, suite, city, state, zip: the premises address split into parts (empty string when absent).
 - latitude, longitude: your best estimate of the premises location from the address. It is shown on a map as approximate.
 - structureNote: one sentence on who pays taxes, insurance and common-area costs under this lease.
+- options: every tenant option to renew/extend, terminate early, or expand. For each: kind; summary (one short line, e.g. "One 5-year extension at 95% of Fair Market Rent"); noticeMonths = the latest notice in months before referenceDate ("not less than nine (9) months prior" -> 9); noticeEarliestMonths = the earliest notice when the lease sets a window ("no earlier than 15 months" -> 15), else null; referenceDate = the date notice is counted back from (YYYY-MM-DD: the expiration date for renewals, the effective date for terminations), null if not stated; noticeDeadline = a notice date the lease states outright, else null; quote = the clause copied exactly; page. Do not compute deadlines yourself. Empty list when the document has no options.
+- rentSteps: the base-rent schedule, one entry per period (start, end as YYYY-MM-DD, annualRent, psf or null), each with the exact line quoted. Empty list when rent is flat or no schedule is given.
+- abatements: free-rent periods (start, end, one-line summary) with the exact quote. Empty list when none.
 - issues: short plain-language notes a property manager must act on: unsigned or draft status, missing or undecided terms, internal inconsistencies (e.g. rent per square foot that doesn't match rent divided by area). Empty list when there are none.`;
 
 export type Step = "reading" | "extracting" | "checking";
@@ -117,7 +136,27 @@ export async function extractLease(pdf: ArrayBuffer, fileName: string, onStep: (
   const isoDate = (v: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
   const commencement = isoDate(x.commencement.value);
 
+  const quoted = (f: { quote: string; page: number }) => src(f);
+  const options = x.options.map((o) => ({
+    kind: o.kind,
+    summary: o.summary,
+    noticeMonths: o.noticeMonths,
+    noticeEarliestMonths: o.noticeEarliestMonths,
+    referenceDate: isoDate(o.referenceDate),
+    noticeDeadline: isoDate(o.noticeDeadline),
+    source: quoted(o),
+  }));
+  const rentSteps = x.rentSteps
+    .filter((st) => isoDate(st.start) && isoDate(st.end))
+    .map((st) => ({ start: st.start, end: st.end, annualRent: st.annualRent, psf: st.psf, source: quoted(st) }));
+  const abatements = x.abatements
+    .filter((a) => isoDate(a.start) && isoDate(a.end))
+    .map((a) => ({ start: a.start, end: a.end, summary: a.summary, source: quoted(a) }));
+
   return {
+    options,
+    rentSteps,
+    abatements,
     id: `upload-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     file: fileName,
     uploaded: true,

@@ -6,7 +6,7 @@ export const STATUS: Record<StatusKey, { label: string; color: string; icon: str
   active: { label: "Active", color: "#0ca30c", icon: "✓" },
   expiring: { label: "Expiring ≤ 12 mo", color: "#fab219", icon: "!" },
   expired: { label: "Expired", color: "#d03b3b", icon: "✕" },
-  draft: { label: "Draft / no end date", color: "#8a8984", icon: "…" },
+  draft: { label: "No agreed end date", color: "#8a8984", icon: "…" },
 };
 
 export function parseDate(iso: string): Date {
@@ -56,3 +56,19 @@ export const num = (n: number) => n.toLocaleString("en-US");
 
 export const longDate = (iso: string) =>
   parseDate(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+/** Rent per sq ft: the stated figure, or annual rent ÷ sq ft (flagged as derived) when the lease doesn't state one. */
+export function psfOf(lease: Lease): { value: number | null; derived: boolean } {
+  if (lease.rentPerSqft !== null) return { value: lease.rentPerSqft, derived: false };
+  return { value: lease.sqft ? lease.annualRent / lease.sqft : null, derived: true };
+}
+export const PSF_DERIVED_NOTE = "Calculated: annual base rent ÷ sq ft (not stated in the lease)";
+export const psfText = (lease: Lease, suffix = "/sf") => {
+  const p = psfOf(lease);
+  return p.value === null ? "—" : `${money(p.value, true)}${suffix}${p.derived ? "*" : ""}`;
+};
+
+/** The document isn't an executed lease (a draft, or an unsigned amendment). */
+export const isUnsigned = (lease: Lease) => /draft|unsigned/i.test(lease.documentType);
+
+export const asOfLabel = (now = today()) => now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
